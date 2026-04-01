@@ -23,11 +23,13 @@ local opts = {
 	end,
 }
 
-return {
-	"stevearc/conform.nvim",
-	cmd = { "ConformInfo" },
-	event = "BufWritePre",
-	config = function()
-		require("conform").setup(opts)
-	end,
-}
+return {}
+
+-- return {
+-- 	"stevearc/conform.nvim",
+-- 	cmd = { "ConformInfo" },
+-- 	event = "BufWritePre",
+-- 	config = function()
+-- 		require("conform").setup(opts)
+-- 	end,
+-- }

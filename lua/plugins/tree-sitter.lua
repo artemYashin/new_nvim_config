@@ -6,7 +6,7 @@ return {
 			require("nvim-treesitter.configs").setup({
 				ensure_installed = { "bash", "html", "lua", "markdown", "typescript", "tsx" },
 				autoInstall = true,
-				hightlight = {
+				highlight = {
 					enabled = true,
 				},
 				indent = { enabled = true },
