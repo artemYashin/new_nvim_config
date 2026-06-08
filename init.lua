@@ -4,6 +4,7 @@ vim.diagnostic.config({ virtual_text = true })
 
 require("core.keymaps")
 require("core.lazy")
+require("utils.codefolds")
 
 vim.opt.splitright = true
 
@@ -78,7 +79,7 @@ vim.keymap.set("n", "<leader>cl", function()
     vim.cmd("vsplit")
     term_win = vim.api.nvim_get_current_win()
     vim.cmd("vertical resize 80")
-    vim.cmd("terminal codemie-claude")
+    vim.cmd("terminal opencode")
     term_buf = vim.api.nvim_get_current_buf()
   else
     -- Reopen existing buffer
@@ -100,3 +101,5 @@ vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter" }, {
   command = "if mode() != 'c' | checktime | endif",
   pattern = "*",
 })
+
+
