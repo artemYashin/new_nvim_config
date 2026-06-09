@@ -19,7 +19,25 @@ return {
 			local capabilities = require("blink.cmp").get_lsp_capabilities()
 			local lspconfig = require("lspconfig")
 			lspconfig["ts_ls"].setup({ capabilities = capabilities })
-			lspconfig["eslint"].setup({ capabilities = capabilities })
+			lspconfig["eslint"].setup({
+				capabilities = capabilities,
+				settings = {
+					useFlatConfig = true,
+					experimental = {
+						useFlatConfig = false,
+					},
+					workingDirectory = { mode = "auto" },
+				},
+				on_new_config = function(config, new_root_dir)
+					config.settings.workspaceFolder = {
+						uri = new_root_dir,
+						name = vim.fn.fnamemodify(new_root_dir, ":t"),
+					}
+					config.settings.useFlatConfig = true
+					config.settings.experimental = config.settings.experimental or {}
+					config.settings.experimental.useFlatConfig = false
+				end,
+			})
 
 			lspconfig.lua_ls.setup({
 				capabilities = capabilities,
