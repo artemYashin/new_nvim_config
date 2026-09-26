@@ -31,7 +31,7 @@ return {
 			require("monokai-pro").setup({
 				filter = "pro",
 			})
-			vim.cmd.colorscheme("monokai-pro")
+			vim.cmd.colorscheme("monokai-pro-octagon")
 		end,
 	},
 }
