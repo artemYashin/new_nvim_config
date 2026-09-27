@@ -25,9 +25,3 @@ return {
 				-- end
 			}
 }
-
-
-
-export const Something = styled('div')(({theme}) => ( {
-asldkasd
-} ))
